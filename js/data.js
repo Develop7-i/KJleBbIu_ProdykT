@@ -71,7 +71,6 @@ const PONDS = [
       { name: "Лещ",    model: "models/lesh.glb" },
       { name: "Плотва", model: "models/plotva.glb" },
       { name: "Окунь",  model: "models/Perch.glb" }
-      // Судак убран: models/zander.glb отсутствует в репозитории
     ]
   },
   {
@@ -94,7 +93,6 @@ const PONDS = [
     coords: [54.99, 86.00],
     fish: [
       { name: "Щука", model: "models/Shuka.glb" }
-      // Хариус и налим убраны: grayling.glb / burbot.glb отсутствуют
     ]
   },
   {

@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const pondName  = document.getElementById("pond-name");
   const fishList  = document.getElementById("fish-list");
   const panelHint = document.getElementById("panel-placeholder-hint");
+  const autocomplete = document.getElementById("autocomplete");
+  const weatherWidget = document.getElementById("weather-widget");
+  const funFact = document.getElementById("fun-fact");
 
   let map = null;
   let activeForecastRequest = 0;
@@ -26,6 +29,139 @@ document.addEventListener("DOMContentLoaded", function () {
     formatPressure: function (h) { return (h == null ? "—" : Math.round(h) + " гПа"); },
     onChange: function () {}
   };
+
+  /* ---------- Факты про рыб из проекта (ротация каждые 10 сек) ---------- */
+  const funFacts = [
+    "🐟 Окунь — хищник, охотится стаями и может поймать добычу размером с себя.",
+    "🦈 Щука может вырасти до 1.5 метров и весить более 30 кг!",
+    "🎣 Карась — одна из самых неприхотливых рыб, живёт даже в маленьких прудах.",
+    "🌊 Лещ предпочитает глубокие места с илистым дном и тихим течением.",
+    "🐠 Карп — одна из самых умных рыб, быстро привыкает к месту кормёжки.",
+    "🌡️ Плотва активнее всего клюёт при температуре воды 12-18°C.",
+    "💨 Активный клёв обычно при стабильном атмосферном давлении 750-760 мм рт. ст."
+  ];
+
+  let currentFactIndex = 0;
+
+  function showFact(index) {
+    funFact.classList.add("fade-out");
+    setTimeout(function () {
+      funFact.textContent = funFacts[index];
+      funFact.classList.remove("fade-out");
+    }, 500);
+  }
+
+  // Показать первый факт сразу
+  showFact(0);
+
+  // Ротация каждые 10 секунд
+  setInterval(function () {
+    currentFactIndex = (currentFactIndex + 1) % funFacts.length;
+    showFact(currentFactIndex);
+  }, 10000);
+
+  /* ---------- Параллакс сцены ---------- */
+  const scene = document.getElementById("scene");
+  const fisherman = document.getElementById("fisherman");
+  const birds = document.querySelectorAll(".bird");
+  const fishes = document.querySelectorAll(".fish");
+
+  document.addEventListener("mousemove", function (e) {
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+    scene.querySelectorAll(".sun").forEach(el => {
+      el.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+    });
+    birds.forEach((el, i) => {
+      el.style.transform = `translate(${x * (15 + i * 5)}px, ${y * (15 + i * 5)}px)`;
+    });
+    fishes.forEach((el, i) => {
+      el.style.transform = `translate(${x * (20 + i * 10)}px, ${y * (20 + i * 10)}px)`;
+    });
+  });
+
+  /* ---------- Интерактивность рыбака ---------- */
+  fisherman.addEventListener("click", function () {
+    this.style.animation = "none";
+    setTimeout(() => {
+      this.style.animation = "fishPull 1s ease-in-out";
+    }, 10);
+  });
+
+  /* ---------- Автодополнение ---------- */
+  const allAliases = [];
+  REGIONS.forEach(region => {
+    region.aliases.forEach(alias => {
+      allAliases.push({ text: alias, regionId: region.id });
+    });
+  });
+
+  input.addEventListener("input", function () {
+    const query = this.value.trim().toLowerCase();
+    if (query.length < 2) {
+      autocomplete.classList.remove("active");
+      return;
+    }
+
+    const matches = allAliases.filter(a => a.text.toLowerCase().includes(query));
+    
+    if (matches.length === 0) {
+      autocomplete.classList.remove("active");
+      return;
+    }
+
+    autocomplete.innerHTML = matches.map(m => `
+      <div class="autocomplete-item" data-region="${m.regionId}" data-text="${m.text}">
+        <strong>${m.text}</strong>
+      </div>
+    `).join("");
+
+    autocomplete.classList.add("active");
+
+    autocomplete.querySelectorAll(".autocomplete-item").forEach(item => {
+      item.addEventListener("click", function () {
+        input.value = this.dataset.text;
+        autocomplete.classList.remove("active");
+        form.dispatchEvent(new Event("submit"));
+      });
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".search-wrapper")) {
+      autocomplete.classList.remove("active");
+    }
+  });
+
+  /* ---------- Загрузка погоды ---------- */
+  async function loadWeather() {
+    try {
+      const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=54.75&longitude=87.2&current=temperature_2m,pressure_msl,wind_speed_10m&wind_speed_unit=ms");
+      if (!response.ok) throw new Error("Ошибка загрузки");
+      
+      const data = await response.json();
+      const current = data.current;
+      
+      const temp = Settings.formatTemp(current.temperature_2m);
+      const pressure = Settings.formatPressure(current.pressure_msl);
+      const wind = Math.round(current.wind_speed_10m);
+      
+      weatherWidget.innerHTML = `
+        <div class="weather-content">
+          <div class="weather-temp">${temp}</div>
+          <div class="weather-details">
+            <div>💨 Ветер: ${wind} м/с</div>
+            <div>🌡️ Давление: ${pressure}</div>
+          </div>
+        </div>
+      `;
+    } catch (error) {
+      weatherWidget.innerHTML = '<div class="weather-loading">Не удалось загрузить</div>';
+    }
+  }
+
+  loadWeather();
 
   /* ============================================================
      БЛОК 1. ПОИСК РЕГИОНА
@@ -74,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
     result.textContent = "";
     screenMain.classList.add("hidden");
     screenRegion.classList.remove("hidden");
+    screenRegion.scrollTop = 0;
     initMap(ponds);
   });
 
@@ -138,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
     lastOpenedPond = pond;
 
     pondName.textContent = pond.name + " (" + pond.type + ")";
-    fishList.textContent = "Получаем погоду и рассчитываем прогноз…";
+    fishList.innerHTML = '<div class="forecast-text">Получаем погоду и рассчитываем прогноз…</div>';
     panelHint.classList.add("hidden");
     fishPanel.classList.remove("hidden");
 
@@ -189,8 +326,8 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (error) {
       console.error("[app.js] ошибка прогноза:", error);
       if (requestId === activeForecastRequest) {
-        fishList.textContent = "Не удалось получить прогноз: " +
-          (error && error.message ? error.message : String(error));
+        fishList.innerHTML = '<div class="forecast-text">Не удалось получить прогноз: ' +
+          (error && error.message ? error.message : String(error)) + '</div>';
       }
     }
   }
@@ -200,5 +337,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (lastOpenedPond && !fishPanel.classList.contains("hidden")) {
       showPond(lastOpenedPond);
     }
+    loadWeather();
   });
 });
