@@ -1,0 +1,23 @@
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+*.log
+*.tmp
+*.temp
+.cache/
+
+
+node_modules/
+dist/
+build/
+
+# Черновики 3D-моделей
+*.blend
+*.blend1
