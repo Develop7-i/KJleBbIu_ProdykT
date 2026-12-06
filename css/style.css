@@ -1,0 +1,945 @@
+/* ============================================================
+КЛЁВЫЙ ПРОГНОЗ — ПОЛНЫЙ РЕДИЗАЙН
+Glassmorphism + Анимации + Современная типографика
+============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --sky-top: #6fb3d9;
+  --sky-mid: #5a9fd4;
+  --sky-bot: #4a8fd4;
+  --header-top: #a8c4d9;
+  --header-bot: #8fa8bd;
+  --navy: #1e3a5f;
+  --navy-light: #2d5a8f;
+  --navy-deep: #152a45;
+  --green: #5cb85c;
+  --green-light: #7dd87d;
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: rgba(31, 38, 135, 0.15);
+  --text-dark: #1a2a3a;
+  --text-medium: #2a3f5f;
+  --text-light: #ffffff;
+  --text-muted: #4a607a;
+  --accent: #ff6b6b;
+  --accent-light: #ffa07a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Montserrat', 'Segoe UI', 'Times New Roman', serif;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bot) 100%);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+ШАПКА
+============================================================ */
+header {
+  height: 150px;
+  background: linear-gradient(180deg, var(--header-top) 0%, var(--header-bot) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cloud {
+  position: relative;
+  width: 130px;
+  height: 60px;
+  background: #ffffff;
+  border-radius: 60px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  animation: float 6s ease-in-out infinite;
+}
+
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud::before { width: 62px; height: 62px; top: -30px; left: 20px; }
+.cloud::after { width: 46px; height: 46px; top: -20px; right: 22px; }
+
+.cloud:nth-child(3) { animation-delay: -3s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-family: 'Marck Script', cursive;
+  font-size: 72px;
+  color: var(--text-light);
+  text-shadow: 3px 3px 0 rgba(70, 90, 110, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+  letter-spacing: 3px;
+  animation: glow 3s ease-in-out infinite alternate, fadeIn 1s ease-out 0.3s both;
+}
+
+@keyframes glow {
+  from { text-shadow: 3px 3px 0 rgba(70, 90, 110, 0.5), 0 0 20px rgba(255, 255, 255, 0.3); }
+  to { text-shadow: 3px 3px 0 rgba(70, 90, 110, 0.5), 0 0 30px rgba(255, 255, 255, 0.5); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Погодный виджет в шапке */
+header .weather-widget {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-out 1s both;
+  z-index: 10;
+}
+
+header .weather-widget .weather-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+header .weather-widget .weather-temp {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 0;
+}
+
+header .weather-widget .weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+header .weather-widget .weather-details div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+header .weather-widget .weather-loading {
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ============================================================
+ЭКРАНЫ
+============================================================ */
+.screen {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ============================================================
+ДЕКОРАТИВНАЯ СЦЕНА
+============================================================ */
+.scene {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene svg { position: absolute; transition: transform 0.3s ease; }
+
+.sun {
+  width: 100px;
+  height: 100px;
+  top: 8%;
+  right: 10%;
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bird {
+  width: 50px;
+  height: 26px;
+  opacity: 0.85;
+  animation: fly 8s ease-in-out infinite;
+  transition: transform 0.5s ease;
+}
+
+.bird.b1 { top: 16%; left: 28%; animation-delay: 0s; }
+.bird.b2 { top: 20%; left: 37%; width: 42px; animation-delay: -2s; }
+.bird.b3 { top: 26%; right: 36%; width: 44px; animation-delay: -4s; }
+
+@keyframes fly {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(15px) translateY(-8px); }
+  50% { transform: translateX(30px) translateY(0); }
+  75% { transform: translateX(15px) translateY(8px); }
+}
+
+.fisherman {
+  width: 380px;
+  height: 290px;
+  left: 5%;
+  bottom: 28%;
+  animation: bob 5s ease-in-out infinite;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+}
+
+.fisherman:hover {
+  animation: fishPull 1s ease-in-out;
+}
+
+@keyframes fishPull {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  75% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+.dragonfly {
+  width: 75px;
+  height: 50px;
+  right: 14%;
+  top: 48%;
+  animation: drift 4s ease-in-out infinite;
+}
+
+.fish {
+  width: 65px;
+  height: 32px;
+  animation: swim 6s ease-in-out infinite;
+  transition: transform 0.5s ease;
+}
+
+.fish.f1 { right: 18%; bottom: 32%; animation-delay: 0s; }
+.fish.f2 { right: 10%; bottom: 28%; width: 50px; animation-delay: -2s; }
+
+.waves {
+  left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 240px;
+}
+
+.reeds {
+  bottom: 0;
+  width: 130px;
+  height: 240px;
+}
+
+.reeds.left { left: 0; }
+.reeds.right { right: 0; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(12px) translateY(-6px); }
+}
+
+@keyframes swim {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(15px); }
+}
+
+/* ============================================================
+ПРИВЕТСТВЕННЫЙ БЛОК
+============================================================ */
+.welcome-block {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 20px auto 10px;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+.slogan {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin-bottom: 15px;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.stat-item {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: var(--text-light);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.fun-fact {
+  font-size: 18px;
+  color: var(--text-light);
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.95;
+  min-height: 28px;
+  transition: opacity 0.5s ease;
+}
+
+.fun-fact.fade-out {
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+ПОИСК (ПОДНЯТ ВЫШЕ)
+============================================================ */
+.content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2vh 20px 20px;
+  animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.label {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 600px;
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.search-box {
+  display: flex;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 8px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  transition: all 0.3s ease;
+  animation: pulse-btn 2s ease-in-out infinite;
+}
+
+@keyframes pulse-btn {
+  0%, 100% { box-shadow: 0 8px 32px var(--glass-shadow); }
+  50% { box-shadow: 0 12px 40px rgba(31, 38, 135, 0.25); }
+}
+
+.search-box:hover {
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.25);
+  transform: translateY(-2px);
+  animation: none;
+}
+
+#region-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 40px;
+  font-size: 24px;
+  padding: 14px 28px;
+  color: var(--text-dark);
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+#region-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+#region-input::placeholder { color: #a0b4c8; }
+
+#search-btn {
+  width: 85px;
+  border: none;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+}
+
+#search-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+}
+
+#search-btn:active { transform: scale(0.98); }
+
+#search-btn svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--text-light);
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: all 0.3s ease;
+}
+
+#search-btn:hover svg { stroke: #ffffff; transform: rotate(15deg); }
+
+/* Автодополнение */
+.autocomplete {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  margin-top: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: none;
+  z-index: 10;
+  animation: slideDown 0.3s ease-out;
+}
+
+.autocomplete.active { display: block; }
+
+.autocomplete-item {
+  padding: 16px 24px;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.autocomplete-item:last-child { border-bottom: none; }
+
+.autocomplete-item:hover {
+  background: rgba(94, 157, 217, 0.1);
+  padding-left: 30px;
+}
+
+.autocomplete-item strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+#result {
+  font-size: 26px;
+  color: var(--text-light);
+  min-height: 40px;
+  text-align: center;
+  margin-top: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================================
+ЭКРАН РЕГИОНА (СО СКРОЛЛИНГОМ)
+============================================================ */
+#screen-region {
+  overflow-y: auto;
+  padding: 30px 20px;
+}
+
+#back-btn {
+  align-self: flex-start;
+  margin-bottom: 30px;
+  border: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.map-layout {
+  display: flex;
+  gap: 24px;
+  width: min(1400px, 95vw);
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+#map {
+  flex: 2;
+  min-width: 300px;
+  height: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  background: #a8c6e0;
+  border: 2px solid var(--glass-border);
+}
+
+/* ============================================================
+ПАНЕЛЬ РЫБ
+============================================================ */
+#fish-panel {
+  flex: 1;
+  min-width: 320px;
+  max-height: 600px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: slideInRight 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+#fish-panel::-webkit-scrollbar { width: 8px; }
+#fish-panel::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+#fish-panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+#fish-panel::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.5); }
+
+#pond-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--glass-border);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.fish-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.fish-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.fish-card model-viewer {
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #eef3fa 0%, #d4e4f7 100%);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fish-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.fish-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.forecast-scale {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cell {
+  width: 24px;
+  height: 14px;
+  border-radius: 7px;
+  background: #d7dfe8;
+  transition: all 0.3s ease;
+}
+
+.cell.on-1 { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); }
+.cell.on-2 { background: linear-gradient(135deg, #ffa07a 0%, #f5a623 100%); }
+.cell.on-3 { background: linear-gradient(135deg, #ffd700 0%, #f2c94c 100%); }
+.cell.on-4 { background: linear-gradient(135deg, #90ee90 0%, #7cc24f 100%); }
+.cell.on-5 { background: linear-gradient(135deg, #5cb85c 0%, #2fa84f 100%); }
+
+/* ⚠️ ИСПРАВЛЕНО: текст погоды и примечания — ТЁМНЫЙ цвет на светлом фоне карточек */
+.forecast-text {
+  font-size: 15px;
+  color: var(--text-medium);  /* было #4a607a (светло-серый), стало #2a3f5f (тёмно-синий) */
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Специально для текста внутри панели рыб (белый фон карточек) */
+#fish-panel .forecast-text {
+  color: var(--text-medium);
+}
+
+/* Примечание о демонстрационной эвристике — тоже тёмное */
+#fish-panel .forecast-text[style*="italic"],
+#fish-panel .note-text {
+  color: var(--text-medium);
+  font-style: italic;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.panel-placeholder {
+  color: var(--text-light);
+  font-size: 20px;
+  text-align: center;
+  margin: auto 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+ШЕСТЕРНЯ-РЫБА
+============================================================ */
+.gear {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  opacity: 0.9;
+  z-index: 100;
+  transition: all 0.3s ease;
+  animation: rotate 10s linear infinite;
+}
+
+.gear:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.gear svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--text-light);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.gear .fish-tail { fill: var(--text-light); }
+
+/* ============================================================
+ПАНЕЛЬ НАСТРОЕК
+⚠️ ИСПРАВЛЕНО: тёмный непрозрачный фон + белый текст = читаемость
+============================================================ */
+.settings-panel {
+  position: fixed;
+  right: 100px;
+  bottom: 25px;
+  width: 380px;
+  max-width: 90vw;
+  /* Тёмный полупрозрачный фон с размытием */
+  background: rgba(30, 58, 95, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-light);
+  border-radius: 20px;
+  padding: 28px;
+  z-index: 101;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.settings-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.settings-close:hover {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+  gap: 16px;
+}
+
+.setting-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-light);  /* явный белый цвет */
+}
+
+/* Переключатель */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider-toggle {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 32px;
+  transition: 0.3s;
+}
+
+.slider-toggle::before {
+  content: "";
+  position: absolute;
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  top: 4px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.switch input:checked + .slider-toggle {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+}
+
+.switch input:checked + .slider-toggle::before {
+  transform: translateX(28px);
+}
+
+/* Селекты — тёмный текст на белом фоне */
+.select {
+  background: #ffffff;
+  color: var(--text-dark);  /* тёмный текст внутри белого селекта */
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.select:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Слайдер */
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.range-value {
+  min-width: 52px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-light);  /* белый на тёмном фоне */
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type="range"]:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+  transition: all 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+}
+
+/* ============================================================
+АДАПТИВ
+============================================================ */
+@media (max-width: 900px) {
+  h1 { font-size: 52px; }
+  .slogan { font-size: 32px; }
+  .fisherman { width: 280px; height: 210px; }
+  .map-layout { flex-direction: column; }
+  #map { height: 400px; }
+  #fish-panel { max-height: 500px; }
+  header .weather-widget {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 42px; }
+  .slogan { font-size: 26px; }
+  .label { font-size: 28px; }
+  .fisherman { width: 220px; height: 170px; }
+  .settings-panel { right: 15px; left: 15px; width: auto; bottom: 100px; }
+  .gear { right: 15px; bottom: 15px; width: 60px; height: 60px; }
+  #map { height: 300px; }
+  .stats { flex-direction: column; gap: 10px; }
+}
