@@ -1,19 +1,6 @@
 /* ============================================================
 СПРАВОЧНИК ВОДОЁМОВ И РЕГИОНОВ — ФАЙЛ ДАННЫХ
-─────────────────────────────────────────────────────────
-Владелец файла: тимлид. Логика здесь ЗАПРЕЩЕНА —
-только данные. Изменения — через Pull Request,
-ревьюер: фронтенд-разработчик (проверяет формат, не стиль).
-
-Правила:
-- id — уникальный код латиницей, БЕЗ пробелов в конце.
-- coords — [широта, долгота] — именно в таком порядке!
-- model — путь ТОЛЬКО к реально существующему файлу в models/.
-  Актуальный список моделей (синхронизировать с app.js):
-    models/carp.glb, models/lesh.glb, models/plotva.glb,
-    models/Shuka.glb, models/silver carp.glb
-- aliases — БЕЗ трейловых пробелов (normalize() в app.js
-  их срежет, но чистые данные — залог предсказуемости).
+Владелец: тимлид. Только данные, без логики.
 ============================================================ */
 
 const PONDS = [
@@ -24,10 +11,10 @@ const PONDS = [
     type: "озеро",
     coords: [55.6110, 88.3438],
     fish: [
-      { name: "Карась", model: "models/silver carp.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" },
+      { name: "Карась", model: "models/silver_carp.glb" },
       { name: "Щука",   model: "models/Shuka.glb" },
       { name: "Лещ",    model: "models/lesh.glb" }
-      // Окунь убран: models/perch.glb отсутствует в репозитории
     ]
   },
   {
@@ -37,7 +24,7 @@ const PONDS = [
     coords: [55.7441, 88.1915],
     fish: [
       { name: "Карп",   model: "models/carp.glb" },
-      { name: "Карась", model: "models/silver carp.glb" }
+      { name: "Окунь",  model: "models/Perch.glb" }
     ]
   },
 
@@ -48,7 +35,8 @@ const PONDS = [
     type: "озеро",
     coords: [54.7778, 85.0221],
     fish: [
-      { name: "Карась", model: "models/silver carp.glb" },
+      { name: "Карась", model: "models/silver_carp.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" },
       { name: "Щука",   model: "models/Shuka.glb" }
     ]
   },
@@ -58,16 +46,18 @@ const PONDS = [
     type: "озеро",
     coords: [54.5195, 85.3355],
     fish: [
-      { name: "Карась", model: "models/silver carp.glb" }
+      { name: "Карась", model: "models/silver_carp.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" }
     ]
   },
   {
     id: "goluboe",
-    name: "Голубое озеро (под Темиртау)",
+    name: "Голубое озеро",
     type: "озеро",
     coords: [53.1068, 87.2975],
     fish: [
-      { name: "Карась", model: "models/silver carp.glb" }
+      { name: "Карась", model: "models/silver_carp.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" }
     ]
   },
 
@@ -79,8 +69,9 @@ const PONDS = [
     coords: [54.4114, 86.5106],
     fish: [
       { name: "Лещ",    model: "models/lesh.glb" },
-      { name: "Плотва", model: "models/plotva.glb" }
-      // Судак убран: models/zander.glb отсутствует
+      { name: "Плотва", model: "models/plotva.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" }
+      // Судак убран: models/zander.glb отсутствует в репозитории
     ]
   },
   {
@@ -89,8 +80,9 @@ const PONDS = [
     type: "водохранилище",
     coords: [55.6906, 84.9584],
     fish: [
-      { name: "Карась", model: "models/silver carp.glb" },
-      { name: "Плотва", model: "models/plotva.glb" }
+      { name: "Карась", model: "models/silver_carp.glb" },
+      { name: "Плотва", model: "models/plotva.glb" },
+      { name: "Окунь",  model: "models/Perch.glb" }
     ]
   },
 
@@ -102,7 +94,7 @@ const PONDS = [
     coords: [54.99, 86.00],
     fish: [
       { name: "Щука", model: "models/Shuka.glb" }
-      // Хариус и налим убраны: моделей grayling.glb / burbot.glb нет
+      // Хариус и налим убраны: grayling.glb / burbot.glb отсутствуют
     ]
   },
   {
@@ -111,7 +103,8 @@ const PONDS = [
     type: "река",
     coords: [56.2145, 87.7750],
     fish: [
-      { name: "Щука", model: "models/Shuka.glb" }
+      { name: "Щука",  model: "models/Shuka.glb" },
+      { name: "Окунь", model: "models/Perch.glb" }
     ]
   },
   {
@@ -125,7 +118,6 @@ const PONDS = [
   }
 ];
 
-/* ---------- Регионы ---------- */
 const REGIONS = [
   {
     id: "kuzbass",
@@ -147,17 +139,14 @@ const REGIONS = [
       "новосибирская область",
       "новосибирская обл"
     ]
-    // REGION_PONDS для novosibirsk намеренно пуст — водоёмов пока нет.
-    // Пользователь увидит: "В этом регионе пока нет добавленных водоёмов".
   }
 ];
 
-/* ---------- Связь регион ↔ водоёмы ---------- */
 const REGION_PONDS = {
   kuzbass: [
     "berchikul", "pustoe", "tanay", "aprelka", "goluboe",
     "belovskoe", "yurginskoe",
     "tom-kemerovo", "kiya-mariinsk", "kondoma-novokuznetsk"
   ],
-  novosibirsk: []   // пусто — данные ещё не добавлены
+  novosibirsk: []
 };

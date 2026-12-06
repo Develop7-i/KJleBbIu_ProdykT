@@ -1,14 +1,8 @@
 /* ============================================================
 СТИЛИ — КЛЁВЫЙ ПРОГНОЗ
-─────────────────────────────────────────────────────────
-Зона фронтенд-разработчика.
 ============================================================ */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
   --sky-top:    #5b9dd8;
@@ -18,7 +12,6 @@
   --navy:       #17407c;
   --navy-2:     #1e3a5f;
   --green:      #5cb85c;
-  --sun:        #f3e0a0;
 }
 
 html, body {
@@ -82,98 +75,46 @@ h1 {
   overflow: hidden;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 /* ---------- Декоративная сцена ---------- */
 .scene {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
 }
 
-.scene svg {
-  position: absolute;
-}
+.scene svg { position: absolute; }
 
-/* Солнце */
-.sun {
-  width: 90px;
-  height: 90px;
-  top: 6%;
-  right: 8%;
-}
+.sun        { width: 90px;  height: 90px; top: 6%;  right: 8%; }
 
-/* Чайки */
-.bird {
-  width: 46px;
-  height: 24px;
-  opacity: .9;
-}
+.bird       { width: 46px; height: 24px; opacity: .9; }
+.bird.b1    { top: 14%; left: 26%; }
+.bird.b2    { top: 18%; left: 35%; width: 38px; }
+.bird.b3    { top: 24%; right: 34%; width: 40px; }
 
-.bird.b1 { top: 14%; left: 26%; }
-.bird.b2 { top: 18%; left: 35%; width: 38px; }
-.bird.b3 { top: 24%; right: 34%; width: 40px; }
+.fisherman  { width: 360px; height: 270px; left: 4%; bottom: 26%; }
+.dragonfly  { width: 70px;  height: 46px;  right: 12%; top: 46%; }
 
-/* Рыбак в лодке */
-.fisherman {
-  width: 360px;
-  height: 270px;
-  left: 4%;
-  bottom: 26%;
-}
+.fish       { width: 60px; height: 30px; }
+.fish.f1    { right: 16%; bottom: 30%; }
+.fish.f2    { right: 8%;  bottom: 26%; width: 46px; }
 
-/* Стрекоза */
-.dragonfly {
-  width: 70px;
-  height: 46px;
-  right: 12%;
-  top: 46%;
-}
+.waves      { left: 0; right: 0; bottom: 0; width: 100%; height: 220px; }
 
-/* Плывущие рыбы */
-.fish {
-  width: 60px;
-  height: 30px;
-}
+.reeds      { bottom: 0; width: 120px; height: 220px; }
+.reeds.left { left: 0; }
+.reeds.right{ right: 0; }
 
-.fish.f1 { right: 16%; bottom: 30%; }
-.fish.f2 { right: 8%; bottom: 26%; width: 46px; }
-
-/* Волны */
-.waves {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 220px;
-}
-
-/* Камыши */
-.reeds {
-  bottom: 0;
-  width: 120px;
-  height: 220px;
-}
-
-.reeds.left  { left: 0; }
-.reeds.right { right: 0; }
-
-/* Анимации сцены */
 @keyframes bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  50%      { transform: translateY(-6px); }
 }
-
 @keyframes drift {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(10px); }
+  50%      { transform: translateX(10px); }
 }
 
 .fisherman { animation: bob 5s ease-in-out infinite; }
@@ -221,9 +162,7 @@ h1 {
   font-family: inherit;
 }
 
-#region-input::placeholder {
-  color: #b8c4d4;
-}
+#region-input::placeholder { color: #b8c4d4; }
 
 #search-btn {
   width: 78px;
@@ -236,18 +175,13 @@ h1 {
 }
 
 #search-btn svg {
-  width: 38px;
-  height: 38px;
-  stroke: #cfe0f2;
-  fill: none;
-  stroke-width: 2.6;
-  stroke-linecap: round;
+  width: 38px; height: 38px;
+  stroke: #cfe0f2; fill: none;
+  stroke-width: 2.6; stroke-linecap: round;
   transition: stroke .15s;
 }
 
-#search-btn:hover svg {
-  stroke: #ffffff;
-}
+#search-btn:hover svg { stroke: #ffffff; }
 
 #result {
   font-size: 24px;
@@ -273,9 +207,7 @@ h1 {
   z-index: 3;
 }
 
-#back-btn:hover {
-  background: rgba(40,90,160,.9);
-}
+#back-btn:hover { background: rgba(40,90,160,.9); }
 
 .map-layout {
   display: flex;
@@ -325,23 +257,17 @@ h1 {
   padding: 10px 14px;
 }
 
-.fish-card model-viewer {
+.fish-card model-viewer {   /* ← здесь был сломанный селектор */
   width: 120px;
   height: 120px;
   flex-shrink: 0;
+  background: #eef3fa;
+  border-radius: 10px;
 }
 
-.fish-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.fish-info { display: flex; flex-direction: column; gap: 8px; }
 
-.fish-name {
-  font-size: 22px;
-  color: #2a3f5f;
-  font-weight: bold;
-}
+.fish-name { font-size: 22px; color: #2a3f5f; font-weight: bold; }
 
 .forecast-scale {
   display: flex;
@@ -350,8 +276,7 @@ h1 {
 }
 
 .cell {
-  width: 22px;
-  height: 12px;
+  width: 22px; height: 12px;
   border-radius: 6px;
   background: #d7dfe8;
 }
@@ -362,10 +287,7 @@ h1 {
 .cell.on-4 { background: #7cc24f; }
 .cell.on-5 { background: #2fa84f; }
 
-.forecast-text {
-  font-size: 15px;
-  color: #4a607a;
-}
+.forecast-text { font-size: 15px; color: #4a607a; }
 
 .panel-placeholder {
   color: #5b7290;
@@ -377,35 +299,27 @@ h1 {
 /* ---------- Шестерня-рыба ---------- */
 .gear {
   position: fixed;
-  right: 22px;
-  bottom: 18px;
-  width: 62px;
-  height: 62px;
+  right: 22px; bottom: 18px;
+  width: 62px; height: 62px;
   cursor: pointer;
   opacity: .85;
   z-index: 10;
 }
 
-.gear:hover {
-  opacity: 1;
-}
+.gear:hover { opacity: 1; }
 
 .gear svg {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   fill: #eef3f6;
   filter: drop-shadow(0 2px 3px rgba(20,40,70,.4));
 }
 
-.gear .fish-tail {
-  fill: #eef3f6;
-}
+.gear .fish-tail { fill: #eef3f6; }
 
 /* ---------- Панель настроек ---------- */
 .settings-panel {
   position: fixed;
-  right: 90px;
-  bottom: 18px;
+  right: 90px; bottom: 18px;
   width: 340px;
   max-width: 90vw;
   background: var(--navy-2);
@@ -425,8 +339,7 @@ h1 {
 
 .settings-close {
   position: absolute;
-  top: 8px;
-  right: 12px;
+  top: 8px; right: 12px;
   background: none;
   border: none;
   color: #eef3f6;
@@ -443,24 +356,17 @@ h1 {
   gap: 12px;
 }
 
-.setting-label {
-  font-size: 18px;
-}
+.setting-label { font-size: 18px; }
 
 /* Переключатель */
 .switch {
   position: relative;
   display: inline-block;
-  width: 56px;
-  height: 30px;
+  width: 56px; height: 30px;
   flex-shrink: 0;
 }
 
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
+.switch input { opacity: 0; width: 0; height: 0; }
 
 .slider-toggle {
   position: absolute;
@@ -474,22 +380,15 @@ h1 {
 .slider-toggle::before {
   content: "";
   position: absolute;
-  height: 22px;
-  width: 22px;
-  left: 4px;
-  top: 4px;
+  height: 22px; width: 22px;
+  left: 4px; top: 4px;
   background: #fff;
   border-radius: 50%;
   transition: .2s;
 }
 
-.switch input:checked + .slider-toggle {
-  background: var(--green);
-}
-
-.switch input:checked + .slider-toggle::before {
-  transform: translateX(26px);
-}
+.switch input:checked + .slider-toggle { background: var(--green); }
+.switch input:checked + .slider-toggle::before { transform: translateX(26px); }
 
 /* Селекты */
 .select {
@@ -519,8 +418,7 @@ h1 {
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 130px;
-  height: 6px;
+  width: 130px; height: 6px;
   border-radius: 6px;
   background: #3a4a5a;
   outline: none;
@@ -529,8 +427,7 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 18px; height: 18px;
   border-radius: 50%;
   background: #eef3f6;
   cursor: pointer;
@@ -538,8 +435,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 18px; height: 18px;
   border: none;
   border-radius: 50%;
   background: #eef3f6;
@@ -548,27 +444,9 @@ input[type="range"]::-moz-range-thumb {
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 720px) {
-  h1 {
-    font-size: 44px;
-  }
-
-  .fisherman {
-    width: 240px;
-    height: 180px;
-  }
-
-  .settings-panel {
-    right: 12px;
-    left: 12px;
-    width: auto;
-  }
-
-  .map-layout {
-    flex-direction: column;
-  }
-
-  #map {
-    flex: 1;
-    min-height: 240px;
-  }
+  h1 { font-size: 44px; }
+  .fisherman { width: 240px; height: 180px; }
+  .settings-panel { right: 12px; left: 12px; width: auto; }
+  .map-layout { flex-direction: column; }
+  #map { flex: 1; min-height: 240px; }
 }
